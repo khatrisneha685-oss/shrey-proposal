@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special ❤️</title>
+
+<!-- Romantic Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family: 'Playfair Display', serif;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* Background with slow zoom */
+.background {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url('us.jpg.jpeg') center/cover no-repeat;
+  animation: zoom 20s infinite alternate ease-in-out;
+  z-index:-2;
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* Soft overlay */
+.overlay {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:-1;
+}
+
+.page {
+  display:none;
+  height:100vh;
+  padding-top:80px;
+}
+
+.active {
+  display:block;
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+button {
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  margin:15px;
+  cursor:pointer;
+}
+
+.next-btn, .yes-btn {
+  background:white;
+  color:#e75480;
+}
+
+.no-btn {
+  background:#e75480;
+  color:white;
+  position:absolute;
+}
+
+img {
+  max-width:260px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+/* Floating hearts */
+.heart {
+  position:fixed;
+  bottom:-10px;
+  font-size:20px;
+  animation: floatUp 6s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+
+.gallery img {
+  width:150px;
+  margin:10px;
+}
+
+.hidden-message {
+  margin-top:20px;
+  font-size:1.2rem;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>For Someone Special ❤️</h1>
+  <button class="next-btn" onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>For Shrey 💕</h1>
+  <p>You came into my life quietly…  
+  and became my forever.</p>
+  <img src="shrey.jpeg">
+  <br>
+  <button class="next-btn" onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>I Have A Question For You ❤️</h1>
+  <img src="us.jpeg">
+  <br>
+  <button class="next-btn" onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>Shrey, Will You Marry Me? 💍</h1>
+  <button class="yes-btn" onclick="celebrate()">YES ❤️</button>
+  <button class="no-btn" id="noBtn">NO 😜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Congratulations On Our New Journey 🎉</h1>
+  <p>Now let’s go tell our parents ❤️</p>
+
+  <div class="gallery">
+    <img src="photo1.jpeg">
+    <img src="photo2.jpeg">
+    <img src="photo3.jpeg">
+    <img src="photo4.jpeg">
+  </div>
+
+  <div class="hidden-message" id="hiddenMsg">
+    P.S. You were always my answer. 💌
+  </div>
+</div>
+
+<script>
+function nextPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+
+/* NO button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function(){
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* Floating hearts generator */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart, 500);
+
+/* Confetti + Final Page */
+function celebrate(){
+  nextPage(5);
+
+  for(let i=0;i<100;i++){
+    const confetti=document.createElement("div");
+    confetti.style.position="fixed";
+    confetti.style.width="8px";
+    confetti.style.height="8px";
+    confetti.style.background="white";
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.top="-10px";
+    confetti.style.opacity=0.8;
+    confetti.style.animation="fall 3s linear forwards";
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("hiddenMsg").style.display="block";
+  },2000);
+}
+
+/* Confetti falling animation */
+const style=document.createElement('style');
+style.innerHTML=`
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
